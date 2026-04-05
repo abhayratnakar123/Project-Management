@@ -1,4 +1,4 @@
-# Project Bloom Architecture & Scalability Guide
+# Project Management Architecture & Scalability Guide
 
 This document outlines the architectural decisions, design patterns, and strategies used to build Project Bloom for scalability, security, and performance.
 
