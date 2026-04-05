@@ -1,4 +1,4 @@
-# Project Bloom - NoSQL Schema (MongoDB)
+# Project Management - NoSQL Schema (MongoDB)
 
 This document visualizes the data relationships and schema definitions for the Project Bloom platform.
 
