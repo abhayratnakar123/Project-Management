@@ -29,10 +29,7 @@ export const loginThunk = createAsyncThunk(
     try {
       const response = await api.post("/auth/login", credentials);
       localStorage.setItem("isAuthenticated", "true");
-      console.log("Login response:", response.data);
-      // Handle different possible response structures
       const user = response.data?.data?.user || response.data?.user || response.data;
-      console.log("Extracted user:", user);
       return user;
     } catch (error: any) {
       return rejectWithValue(error.response?.data?.message || "Login failed");

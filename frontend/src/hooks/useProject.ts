@@ -113,7 +113,6 @@ export function useProjectDetail() {
   const handleConfirmDeleteProject = async () => {
     if (!id) return;
     setIsDeleting(true);
-    console.log("Deleting project:", id);
     try {
       await dispatch(deleteProjectThunk(id)).unwrap();
       toast.success("Project deleted successfully");

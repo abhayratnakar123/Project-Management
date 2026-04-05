@@ -52,9 +52,7 @@ export function ProjectHeader({
   });
 
   const handleInvite = (data: { members: any[] }) => {
-    console.log(members.map((m: any) => m.email));
     onInvite(data.members.map((m: any) => m.email));
-    // Reset form after successful invite
     form.reset({ members: [] });
   };
 

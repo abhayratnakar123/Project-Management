@@ -95,10 +95,6 @@ class TaskService {
       }
     }
     
-    console.log('Task filter:', JSON.stringify(filter, null, 2));
-    console.log('Pagination:', { page, limit, skip });
-    console.log('Sort:', sort);
-    
     // Execute query with pagination
     const tasks = await taskRepository.find(filter, { 
       skip, 

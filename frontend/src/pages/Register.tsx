@@ -23,7 +23,7 @@ export default function Register() {
   const onSubmit = async (data: RegisterFormData) => {
     try {
       const resultAction = await dispatch(registerThunk(data)).unwrap();
-      console.log("Register result:", resultAction);
+
       if (resultAction) {
         toast.success("Account created!");
         navigate("/dashboard");

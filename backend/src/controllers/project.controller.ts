@@ -15,7 +15,8 @@ export const getProjects = catchAsync(async (req: AuthRequest, res: Response) =>
 });
 
 export const getProject = catchAsync(async (req: AuthRequest, res: Response) => {
-  const project = await projectService.getProjectById(req?.params?.id?.[0], req.user._id.toString());
+  const projectId = Array.isArray(req?.params?.id) ? req.params.id[0] : req?.params?.id;
+  const project = await projectService.getProjectById(projectId, req.user._id.toString());
   sendSuccess(res, 200, 'Project retrieved', { project });
 });
 
@@ -25,12 +26,13 @@ export const updateProject = catchAsync(async (req: AuthRequest, res: Response) 
 });
 
 export const deleteProject = catchAsync(async (req: AuthRequest, res: Response) => {
-  console.log(`DELETE request for project ${req.params.id} by user ${req.user._id}`);
-  await projectService.deleteProject(req.params.id?.[0], req.user._id.toString());
+  const projectId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  await projectService.deleteProject(projectId, req.user._id.toString());
   sendSuccess(res, 200, 'Project deleted successfully');
 });
 
 export const inviteMember = catchAsync(async (req: AuthRequest, res: Response) => {
-  const result = await projectService.inviteMembers(req.params.id?.[0], req.body.users);
+  const projectId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const result = await projectService.inviteMembers(projectId, req.body.users);
   sendSuccess(res, 200, 'Members invited successfully', result);
 });

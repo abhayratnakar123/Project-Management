@@ -47,9 +47,6 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
 }
 
 export function TaskFormFields({ formData, members, owner, onChange }: Props) {
-  console.log("members", members);
-  console.log("owner", owner);
-  console.log("formData", formData);
   // Deduplicated list: owner first, then members
   const assigneeOptions = useMemo<MemberOption[]>(() => {
     const seen = new Set<string>();

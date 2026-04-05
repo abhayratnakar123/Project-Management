@@ -8,7 +8,6 @@ import { TaskModel } from '../models/task.model';
 
 class ProjectService {
   async createProject(userId: string, data: any) {
-    console.log(data);
     let memberIds: mongoose.Types.ObjectId[] = [];
 
     if (Array.isArray(data.members) && data.members.length > 0) {
@@ -140,42 +139,32 @@ class ProjectService {
   }
 
   async deleteProject(projectId: string, userId: string) {
-    console.log(`Attempting to delete project ${projectId} by user ${userId}`);
-
     const project = await projectRepository.findById(projectId);
     if (!project) {
-      console.log(`Project ${projectId} not found`);
+
       throw new AppError('Project not found', 404);
     }
 
     // Check if user is the owner (only owners can delete projects)
     if (project.owner.toString() !== userId) {
-      console.log(`User ${userId} is not the owner of project ${projectId}. Owner: ${project.owner}`);
       throw new AppError('Only project owners can delete projects', 403);
     }
-
-    console.log(`User ${userId} confirmed as owner of project ${projectId}. Proceeding with deletion...`);
 
     // Delete all boards in this project
     const boards = await Board.find({ projectId });
     const boardIds = boards.map(board => board._id);
-    console.log(`Found ${boards.length} boards to delete: ${boardIds}`);
 
     // Delete all tasks in all boards
     const taskDeleteResult = await TaskModel.deleteMany({ boardId: { $in: boardIds } });
-    console.log(`Deleted ${taskDeleteResult.deletedCount} tasks`);
 
     // Delete all boards
     const boardDeleteResult = await Board.deleteMany({ projectId });
-    console.log(`Deleted ${boardDeleteResult.deletedCount} boards`);
 
     // Delete all activities related to this project
     const activityDeleteResult = await Activity.deleteMany({ entityId: projectId, entityType: 'Project' });
-    console.log(`Deleted ${activityDeleteResult.deletedCount} activities`);
 
     // Delete the project
     await projectRepository.deleteById(projectId);
-    console.log(`Successfully deleted project ${projectId}`);
 
     return true;
   }

@@ -4,7 +4,6 @@ import { catchAsync } from '../utils/catchAsync';
 import { sendSuccess } from '../utils/response';
 
 export const register = catchAsync(async (req: Request, res: Response) => {
-  console.log(req.body);
   const user = await authService.registerUser(req.body);
   const { accessToken, user: userWithoutPass } = authService.createSendToken(user, res);
 

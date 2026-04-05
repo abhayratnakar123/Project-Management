@@ -56,10 +56,8 @@ export const fetchTasksForBoardThunk = createAsyncThunk(
   "tasks/fetchByBoard",
   async (boardId: string, { rejectWithValue }) => {
     try {
-      console.log(`Fetching tasks for board: ${boardId}`);
       const response = await api.get(`/boards/${boardId}/tasks`);
       const tasks = response.data.data.tasks || [];
-      console.log(`Received ${tasks.length} tasks for board ${boardId}:`, tasks.map(t => ({ id: t._id, title: t.title, boardId: t.boardId })));
       return { boardId, tasks };
     } catch (error: any) {
       console.error(`Failed to fetch tasks for board ${boardId}:`, error);
@@ -96,10 +94,7 @@ export const fetchTasksWithFiltersThunk = createAsyncThunk(
     sortOrder?: string;
   }, { rejectWithValue }) => {
     try {
-      console.log(`Fetching tasks with filters for board: ${boardId}`, {
-        page, limit, search, status, priority, assignee, dueDateFrom, dueDateTo, sortBy, sortOrder
-      });
-      
+   
       const params = new URLSearchParams();
       params.append('boardId', boardId);
       if (page > 1) params.append('page', page.toString());
@@ -115,8 +110,6 @@ export const fetchTasksWithFiltersThunk = createAsyncThunk(
       
       const response = await api.get(`/boards/${boardId}/tasks?${params.toString()}`);
       const result = response.data.data;
-      
-      console.log(`Received ${result.tasks?.length || 0} tasks for board ${boardId} with filters`);
       
       return {
         boardId,
@@ -348,8 +341,6 @@ const taskSlice = createSlice({
         const newBoardId = typeof updatedTask.boardId === 'object' && updatedTask.boardId?._id 
           ? updatedTask.boardId._id.toString() 
           : updatedTask.boardId?.toString();
-
-        console.log("updateTaskThunk.fulfilled", updatedTask, "newBoardId:", newBoardId);
         if (!newBoardId) return;
 
         // 1. Remove from all boards to ensure no duplicates and handle movement

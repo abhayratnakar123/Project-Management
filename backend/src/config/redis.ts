@@ -9,9 +9,9 @@ export const redis = new Redis({
 });
 
 redis.on('connect', () => {
-  console.log('✅ Redis Connected');
+  console.log('Redis Connected');
 });
 
 redis.on('error', (err) => {
-  console.error('❌ Redis Connection Error:', err);
+  console.error('Redis Connection Error:', err);
 });

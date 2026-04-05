@@ -53,7 +53,6 @@ export const authorizeProjectRole = (roles: string[]) => {
     // If 'Member' is required, check if req.user._id is in project.members or is owner
     const isOwner = project.owner.toString() === req.user._id.toString();
     const isMember = project.members.some((memberId: any) => memberId.toString() === req.user._id.toString());
-    console.log(isOwner, isMember);
     let hasRole = false;
 
     if (roles.includes('Owner') && isOwner) {

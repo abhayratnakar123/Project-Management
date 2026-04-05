@@ -23,12 +23,10 @@ export default function Login() {
   const onSubmit = async (data: LoginFormData) => {
     try {
       const resultAction = await dispatch(loginThunk(data)).unwrap();
-      console.log("Login successful, user data:", resultAction);
       toast.success("Welcome back!");
       // Always navigate to dashboard on successful login
       navigate("/dashboard");
     } catch (err: any) {
-      console.error("Login error:", err);
       toast.error(err || "Login failed");
     }
   };
